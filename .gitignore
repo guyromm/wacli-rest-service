@@ -1,0 +1,39 @@
+# This repo lives in the `whatsapp` HOME dir, which also holds secrets (.ssh,
+# .env with AWS creds, letsencrypt/ private keys, .claude.json) and unrelated
+# dotfiles (.local, .cache, .npm, .nvm, .pyenv, .venv, …).
+#
+# Strategy: ignore EVERYTHING at the top level, then allow ONLY project files.
+# This makes `git add -A` safe — nothing sensitive can slip in.
+/*
+
+# --- project files we DO track ---
+!/.gitignore
+!/.env.example
+!/.tmux.conf
+!/README.md
+!/requirements.txt
+!/schema.sql
+!/nginx.conf
+!/tmux.sh
+!/run-api.sh
+!/run-sync.sh
+!/wacli-auth.sh
+!/wacli-admin
+!/monitor.sh
+!/monitor.py
+!/aws_dns.py
+!/renew-cert.sh
+!/backup.sh
+!/sync-watchdog.sh
+!/media-backfill.sh
+!/media-progress.sh
+!/app/
+!/doc/
+
+# --- never track these, even inside allowed dirs ---
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key
+*~
